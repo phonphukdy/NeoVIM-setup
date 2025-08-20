@@ -28,8 +28,17 @@ vim.opt.rtp:prepend(lazypath)
 -- Plugins
 -- ===============================
 local plugins = {
-  { "nvim-lua/plenary.nvim" },
-  { "nvim-tree/nvim-tree.lua" },
+--  { "nvim-lua/plenary.nvim" },
+-- { "nvim-tree/nvim-tree.lua" },
+  {"nvim-neo-tree/neo-tree.nvim",
+    branch = "v3.x",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "MunifTanjim/nui.nvim",
+      "nvim-tree/nvim-web-devicons", -- optional, but recommended
+    },
+  },
+    -- lazy = false, -- neo-tree will lazily load itself
   { "catppuccin/nvim", name = "catppuccin", priority = 1000 },
   { "nvim-telescope/telescope.nvim", tag = "0.1.8", dependencies = { "nvim-lua/plenary.nvim" } },
   { "nvim-treesitter/nvim-treesitter", branch = "master", lazy = false, build = ":TSUpdate" }
@@ -43,11 +52,11 @@ require("lazy").setup(plugins, opts)
 -- ===============================
 -- nvim-tree setup
 -- ===============================
-require("nvim-tree").setup {
+--[[require("nvim-tree").setup {
   view = { width = 30, side = "left" },
   actions = { open_file = { quit_on_open = true } },
 }
-vim.keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>")
+vim.keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>")]]
 
 -- ===============================
 -- Telescope setup
@@ -86,6 +95,9 @@ vim.keymap.set({'n','v'}, 'L', '}') -- may override, comment if conflict
 vim.keymap.set({'n','v'}, 'K', '<C-b>')
 vim.keymap.set({'n','v'}, 'J', '<C-f>')
 vim.keymap.set({'n','v'}, ';', ':')
+
+-- call Neo file
+vim.keymap.set('n','<leader>n', ':Neotree filesystem reveal left<CR>', {})
 
 -- Optional: move line with Alt+j / Alt+k
 -- vim.keymap.set('n', '<A-j>', 'ddp')
