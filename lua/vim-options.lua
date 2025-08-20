@@ -5,3 +5,6 @@ vim.cmd("set shiftwidth=2")
 vim.opt.clipboard = "unnamedplus"
 vim.g.mapleader = " "
 
+vim.opt.number = true
+vim.opt.relativenumber = true
+
