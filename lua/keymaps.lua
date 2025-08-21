@@ -25,6 +25,7 @@ M.setup = function()
     -- Optional: move line with Alt+j / Alt+k
     vim.keymap.set('n', '<A-j>', 'ddp')
     vim.keymap.set('n', '<A-k>', 'ddkP')
+    vim.keymap.set('n', '<C-v>', '<SomeOtherCommand>')
 end
 
 return M
