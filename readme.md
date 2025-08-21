@@ -7,3 +7,8 @@ ctrl + i : foreward
 
 # format
 > use space + gf
+
+# virtual mode
+v           : virtual normal
+ctrl + v    : virtual line
+ctrl + q    : virtual block
