@@ -15,4 +15,4 @@ local opts = { defaults = { lazy = false }, install = { missing = true } }
 
 require("vim-options")
 require("lazy").setup("plugins")
-require("keymaps").setup("plugins")
+require("keymaps").setup()

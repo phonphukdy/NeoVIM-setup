@@ -12,7 +12,6 @@ M.setup = function()
     -- ===============================
     -- Insert mode escape
     vim.keymap.set('i', 'jk', '<Esc>')
-    vim.keymap.set('i', 'JK', '<Esc>')
 
     -- Visual/Normal mode movement
     vim.keymap.set({'n','v'}, 'j', 'gj')
